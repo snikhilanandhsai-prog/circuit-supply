@@ -90,8 +90,19 @@
             <button type="button" class="category-filter" data-filter="Audio" aria-pressed="false">Audio</button>
             <button type="button" class="category-filter" data-filter="Workspace" aria-pressed="false">Workspace</button>
             <button type="button" class="category-filter" data-filter="Everyday" aria-pressed="false">Everyday</button>
+            <button type="button" class="category-filter" data-filter="Favorites" aria-pressed="false">♥ Saved</button>
           </div>
-          <span class="results-count" id="results-count"></span>
+          <div class="product-list-controls">
+            <span class="results-count" id="results-count"></span>
+            <label class="sort-products">Sort
+              <select id="product-sort" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
         </div>
         <div class="home-product-grid" id="home-product-grid"></div>
         <p class="no-results" id="no-results" hidden>No matches yet. Try another search.</p>
