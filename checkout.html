@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="description" content="Secure checkout for your Circuit Supply order." />
+    <title>Checkout — Circuit Supply</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="catalog.js" defer></script>
+    <script src="checkout.js" defer></script>
+  </head>
+  <body class="checkout-page">
+    <header class="site-header checkout-header">
+      <a class="wordmark" href="index.html" aria-label="Circuit Supply home">
+        <span class="wordmark-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M18.5 3 7 17h8l-1.5 12L25 14h-8l1.5-11Z" fill="currentColor" />
+          </svg>
+        </span>
+        circuit<span class="wordmark-light">supply</span>
+      </a>
+      <a class="checkout-secure" href="index.html">
+        <span aria-hidden="true">⌑</span> SECURE CHECKOUT
+      </a>
+    </header>
+
+    <main class="checkout-shell">
+      <div class="checkout-breadcrumbs">
+        <a href="cart.html">Cart</a><span aria-hidden="true">/</span><strong>Information &amp; payment</strong>
+      </div>
+      <section class="checkout-heading">
+        <div>
+          <p class="eyebrow">ALMOST YOURS</p>
+          <h1>Checkout<span class="heading-period">.</span></h1>
+        </div>
+        <a class="continue-link" href="cart.html">← <span>Back to cart</span></a>
+      </section>
+
+      <div id="empty-checkout" class="checkout-empty" hidden>
+        <span class="empty-cart-icon" aria-hidden="true">⌑</span>
+        <h2>Your cart is empty</h2>
+        <p>Add a little something before you check out.</p>
+        <a class="checkout-button empty-shop-button" href="index.html">Back to shopping <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="checkout-grid" id="checkout-content">
+        <form class="checkout-form" id="checkout-form">
+          <section class="checkout-section">
+            <div class="checkout-section-heading">
+              <span class="step-number">01</span>
+              <div><h2>Contact information</h2><p>Where can we send your order updates?</p></div>
+            </div>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              </div>
+              <div class="field field-full">
+                <label for="phone">Mobile number</label>
+                <div class="phone-input">
+                  <span aria-hidden="true">🇮🇳 +91</span>
+                  <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-section">
+            <div class="checkout-section-heading">
+              <span class="step-number">02</span>
+              <div><h2>Delivery address</h2><p>Where should we bring your new gear?</p></div>
+            </div>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label for="full-name">Full name</label>
+                <input id="full-name" name="fullName" type="text" placeholder="Name on the delivery" autocomplete="name" required />
+              </div>
+              <div class="field field-full">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" placeholder="House number, street, area" autocomplete="street-address" required />
+              </div>
+              <div class="field">
+                <label for="landmark">Landmark <span>(optional)</span></label>
+                <input id="landmark" name="landmark" type="text" placeholder="Near..." />
+              </div>
+              <div class="field">
+                <label for="pincode">PIN code</label>
+                <input id="pincode" name="pincode" type="text" inputmode="numeric" placeholder="6-digit PIN code" autocomplete="postal-code" pattern="[0-9]{6}" maxlength="6" title="Enter a valid 6-digit Indian PIN code" required />
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" placeholder="City" autocomplete="address-level2" required />
+              </div>
+              <div class="field">
+                <label for="state">State</label>
+                <select id="state" name="state" autocomplete="address-level1" required>
+                  <option value="" selected disabled>Select state</option>
+                  <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
+                  <option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option>
+                  <option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+                  <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+                  <option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+                  <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+                  <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+                  <option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option>
+                  <option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-section payment-section">
+            <div class="checkout-section-heading">
+              <span class="step-number">03</span>
+              <div><h2>Payment method</h2><p>Choose how you’d like to pay.</p></div>
+            </div>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="upi" checked />
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="payment-option-copy"><strong>UPI</strong><small>GPay, PhonePe, Paytm <em>Demo only</em></small></span>
+                <span class="payment-option-icon" aria-hidden="true">UPI</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="card" />
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="payment-option-copy"><strong>Credit or debit card</strong><small>Visa, Mastercard, RuPay <em>Demo only</em></small></span>
+                <span class="payment-option-icon card-symbol" aria-hidden="true">▰</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod" />
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="payment-option-copy"><strong>Cash on delivery</strong><small>Pay when your order arrives</small></span>
+                <span class="payment-option-icon cod-symbol" aria-hidden="true">₹</span>
+              </label>
+            </div>
+          </section>
+
+          <button class="checkout-button place-order-button" type="submit">
+            <span>Place demo order</span><span id="place-order-total">₹0</span>
+          </button>
+          <p class="checkout-demo-note">Demo checkout only — no payment will be collected or order shipped.</p>
+          <a class="checkout-return-link" href="cart.html">← Return to cart</a>
+        </form>
+
+        <aside class="checkout-summary" aria-label="Order summary">
+          <div class="checkout-summary-heading">
+            <h2>Your order</h2><span id="checkout-item-count">0 items</span>
+          </div>
+          <div class="checkout-order-items" id="checkout-items"></div>
+          <div class="checkout-totals">
+            <div><span>Subtotal</span><strong id="checkout-subtotal">₹0</strong></div>
+            <div id="checkout-discount-row" hidden><span>Discount · SAVE10</span><strong id="checkout-discount">−₹0</strong></div>
+            <div><span>Shipping</span><strong id="checkout-shipping">—</strong></div>
+            <div class="checkout-grand-total"><span>Total <small>INR</small></span><strong id="checkout-total">₹0</strong></div>
+          </div>
+          <p class="checkout-includes">Inclusive of applicable taxes</p>
+          <div class="checkout-promise"><span aria-hidden="true">✓</span> Secure checkout · Easy 30-day returns</div>
+        </aside>
+      </div>
+
+      <section class="order-confirmation" id="order-confirmation" hidden aria-live="polite">
+        <span class="confirmation-check" aria-hidden="true">✓</span>
+        <p class="eyebrow">ORDER PLACED</p>
+        <h2>You’re all set<span class="heading-period">.</span></h2>
+        <p class="confirmation-copy">Thanks, <strong id="confirmation-name"></strong>. Your demo order is confirmed. In a live store, order updates would go to <strong id="confirmation-email"></strong>.</p>
+        <div class="confirmation-number">DEMO ORDER <strong id="confirmation-number"></strong></div>
+        <p class="checkout-demo-note">This is a front-end demonstration. No payment was taken and nothing will be shipped.</p>
+        <a class="checkout-button confirmation-button" href="index.html">Continue shopping <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer checkout-footer">
+      <a class="wordmark footer-wordmark" href="index.html">circuit<span class="wordmark-light">supply</span></a>
+      <p>Thoughtful tech. Better everyday.</p>
+      <span>© 2026 Circuit Supply</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="description" content="Thoughtful electronics for your everyday, at Circuit Supply India." />
+    <title>Circuit Supply — Thoughtful tech for every day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="catalog.js" defer></script>
+    <script src="home.js" defer></script>
+  </head>
+  <body class="home-page">
+    <div class="announcement">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      Free shipping on orders over ₹2,500
+      <a href="#products">Shop the collection <span aria-hidden="true">→</span></a>
+    </div>
+
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Circuit Supply home">
+        <span class="wordmark-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M18.5 3 7 17h8l-1.5 12L25 14h-8l1.5-11Z" fill="currentColor" />
+          </svg>
+        </span>
+        circuit<span class="wordmark-light">supply</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#products">Shop all</a>
+        <a href="#products" data-category="Audio">Audio</a>
+        <a href="#products" data-category="Workspace">Workspace</a>
+        <a href="#products" data-category="Everyday">Everyday carry</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-button" id="search-trigger" type="button" aria-label="Find products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        </button>
+        <a class="bag-button" href="cart.html" aria-label="My cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="bag-label">My cart</span>
+          <span class="bag-count" id="header-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="hero-spark" aria-hidden="true">✳</span> GOOD TECH, GOOD ENERGY</p>
+          <h1>A little tech<br />goes a long way<span class="heading-period">.</span></h1>
+          <p class="hero-description">Everyday electronics that make your routines smoother, your playlists better, and your desk a little happier.</p>
+          <a class="hero-button" href="#products">Find your next favourite <span aria-hidden="true">→</span></a>
+          <div class="hero-note"><span class="hero-note-check">✓</span> Free shipping over ₹2,500 <span class="hero-note-divider"></span> Easy 30-day returns</div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-orbit hero-orbit-one"></div>
+          <div class="hero-orbit hero-orbit-two"></div>
+          <div class="hero-product-image"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=90" alt="Studio headphones from the audio collection" /></div>
+          <div class="hero-sticker"><span>MADE FOR</span><strong>every day</strong><i aria-hidden="true">↗</i></div>
+          <div class="hero-price"><span>STUDIO WIRELESS</span><strong>₹7,499</strong></div>
+          <span class="hero-decoration hero-decoration-one" aria-hidden="true">✳</span>
+          <span class="hero-decoration hero-decoration-two" aria-hidden="true">+</span>
+        </div>
+      </section>
+
+      <section class="home-benefits" aria-label="Shopping benefits">
+        <div><span class="benefit-icon" aria-hidden="true">↗</span><span><strong>Thoughtful picks</strong><small>Gear worth keeping around</small></span></div>
+        <div><span class="benefit-icon" aria-hidden="true">◎</span><span><strong>Easy, secure checkout</strong><small>UPI, cards or cash on delivery</small></span></div>
+        <div><span class="benefit-icon" aria-hidden="true">↺</span><span><strong>Easy returns</strong><small>30 days to find your fit</small></span></div>
+      </section>
+
+      <section class="home-products" id="products">
+        <div class="home-products-heading">
+          <div><p class="eyebrow">THE FULL COLLECTION</p><h2>Shop all tech<span class="heading-period">.</span></h2></div>
+          <label class="product-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="product-search" type="search" placeholder="Search products" aria-label="Search products" />
+          </label>
+        </div>
+        <div class="product-toolbar">
+          <div class="category-filters" role="group" aria-label="Filter products by category">
+            <button type="button" class="category-filter is-active" data-filter="All" aria-pressed="true">Everything</button>
+            <button type="button" class="category-filter" data-filter="Audio" aria-pressed="false">Audio</button>
+            <button type="button" class="category-filter" data-filter="Workspace" aria-pressed="false">Workspace</button>
+            <button type="button" class="category-filter" data-filter="Everyday" aria-pressed="false">Everyday</button>
+          </div>
+          <span class="results-count" id="results-count"></span>
+        </div>
+        <div class="home-product-grid" id="home-product-grid"></div>
+        <p class="no-results" id="no-results" hidden>No matches yet. Try another search.</p>
+      </section>
+
+      <section class="home-callout">
+        <div><p class="eyebrow">THE LITTLE THINGS ADD UP</p><h2>Make room for<br />better everyday.</h2><p>Find useful gear, lovely details, and a few things you didn’t know you needed.</p><a href="#products">Explore all tech <span aria-hidden="true">→</span></a></div>
+        <div class="callout-decoration" aria-hidden="true"><span>✳</span><span>GOOD<br />THINGS<br />INSIDE</span><span>+</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="index.html">circuit<span class="wordmark-light">supply</span></a>
+      <p>Thoughtful tech. Better everyday.</p>
+      <span>© 2026 Circuit Supply</span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

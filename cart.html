@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta
+      name="description"
+      content="Shop thoughtfully chosen tech and manage your order at Circuit Supply India."
+    />
+    <title>Your cart — Circuit Supply</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="catalog.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      Free shipping on orders over ₹2,500
+      <a href="index.html#products">Shop the collection <span aria-hidden="true">→</span></a>
+    </div>
+
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Circuit Supply home">
+        <span class="wordmark-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M18.5 3 7 17h8l-1.5 12L25 14h-8l1.5-11Z" fill="currentColor" />
+          </svg>
+        </span>
+        circuit<span class="wordmark-light">supply</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#products">Shop all</a>
+        <a href="index.html#products">Audio</a>
+        <a href="index.html#products">Workspace</a>
+        <a href="index.html#products">Everyday carry</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        </button>
+        <button class="icon-button account-button" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.3 3.2-5 7.2-5s6.5 1.7 7.2 5"></path></svg>
+        </button>
+        <a class="bag-button" href="cart.html" aria-label="My cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="bag-label">My cart</span>
+          <span class="bag-count" id="header-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="cart" class="page-shell">
+      <div class="breadcrumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Your cart</span></div>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">GOOD CHOICES, GREAT GEAR</p>
+          <h1>Your cart<span class="heading-period">.</span> <span class="heading-count" id="heading-count">(0)</span></h1>
+        </div>
+        <a class="continue-link" href="index.html#products">← <span>Continue shopping</span></a>
+      </section>
+
+      <div class="cart-layout">
+        <section class="cart-panel" aria-label="Items in your cart">
+          <div class="cart-labels">
+            <span>PRODUCT</span>
+            <span>QUANTITY</span>
+            <span>TOTAL</span>
+          </div>
+          <div id="cart-items" aria-live="polite"></div>
+          <div class="cart-footer">
+            <div class="secure-note">
+              <span class="secure-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><rect x="4" y="8.5" width="12" height="9" rx="2"></rect><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"></path></svg>
+              </span>
+              <span>Safe and secure checkout</span>
+            </div>
+            <div class="payment-methods" aria-label="Accepted payment methods">
+              <span>VISA</span><span class="mastercard"><i></i><i></i></span><span>UPI</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="summary-card" aria-label="Order summary">
+          <div class="summary-title-row">
+            <h2>Order summary</h2>
+            <span class="summary-item-count" id="summary-count">0 items</span>
+          </div>
+          <div class="shipping-meter">
+            <div class="shipping-copy" id="shipping-copy"></div>
+            <div class="meter-track"><span id="shipping-progress"></span></div>
+          </div>
+          <div class="summary-lines">
+            <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+            <div><span>Shipping</span><strong class="shipping-price" id="shipping-cost">—</strong></div>
+            <div id="discount-row" class="discount-row" hidden><span>Discount</span><strong id="discount-amount">−₹0</strong></div>
+          </div>
+          <form id="coupon-form" class="coupon-form">
+            <label class="sr-only" for="coupon">Discount code</label>
+            <input id="coupon" name="coupon" type="text" placeholder="Discount code" autocomplete="off" />
+            <button type="submit">Apply</button>
+          </form>
+          <p class="coupon-message" id="coupon-message" aria-live="polite"></p>
+          <div class="total-line"><span>Total</span><strong id="total">₹0 <small>INR</small></strong></div>
+          <button class="checkout-button" id="checkout-button" type="button">
+            <span>Continue to checkout</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="tax-note">Inclusive of taxes · Shipping calculated at checkout</p>
+          <div class="reassurance">
+            <span class="reassurance-icon" aria-hidden="true">↺</span>
+            <span><strong>Easy returns</strong><br />30 days to find your fit.</span>
+            <span class="reassurance-divider"></span>
+            <span class="reassurance-icon shield" aria-hidden="true">✓</span>
+            <span><strong>Good gear, guaranteed</strong><br />Two-year warranty included.</span>
+          </div>
+        </aside>
+      </div>
+
+      <section class="recommendations">
+        <div class="recommendation-heading">
+          <div><p class="eyebrow">A LITTLE SOMETHING EXTRA</p><h2>Good together<span class="heading-period">.</span></h2></div>
+          <div class="carousel-controls" aria-hidden="true"><span>←</span><span>→</span></div>
+        </div>
+        <div class="recommendation-grid" id="recommendation-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="index.html">circuit<span class="wordmark-light">supply</span></a>
+      <p>Thoughtful tech. Better everyday.</p>
+      <span>© 2026 Circuit Supply</span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
